@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Lokal - Katalog UMKM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2>Pesona Lokal</h2>
+        <div>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#produk">Produk</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="beranda">
+    <div>
+        <h1>Bangga Produk Lokal,<br>Bangga Karya Anak Bangsa.</h1>
+        <p>Temukan keunikan produk UMKM Nusantara.</p>
+        <a href="#produk" class="btn">Lihat Produk</a>
+    </div>
+</section>
+
+<section id="tentang" class="about">
+    <h2>Tentang Pesona Lokal</h2>
+    <p>
+        Pesona Lokal adalah website katalog produk UMKM
+        yang memperkenalkan berbagai produk lokal Indonesia,
+        mulai dari makanan, minuman, hingga kerajinan.
+        Mari dukung produk lokal dan karya anak bangsa.
+    </p>
+</section>
+
+<section id="produk" class="products">
+    <h2>Katalog Produk</h2>
+    <p>Jelajahi berbagai pilihan produk lokal.</p>
+
+    <div class="filter">
+        <button onclick="filterProduk('semua')">Semua</button>
+        <button onclick="filterProduk('makanan')">Makanan</button>
+        <button onclick="filterProduk('minuman')">Minuman</button>
+        <button onclick="filterProduk('kerajinan')">Kerajinan</button>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card" data-kategori="makanan">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Keripik Pisang">
+            <h3>Keripik Pisang</h3>
+            <p>Rp15.000</p>
+            <button onclick="detailProduk('Keripik Pisang','Camilan renyah berbahan pisang pilihan.')">Detail</button>
+        </div>
+
+        <div class="product-card" data-kategori="makanan">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Kue Tradisional">
+            <h3>Kue Tradisional</h3>
+            <p>Rp25.000</p>
+            <button onclick="detailProduk('Kue Tradisional','Kue khas lokal dengan cita rasa istimewa.')">Detail</button>
+        </div>
+
+        <div class="product-card" data-kategori="minuman">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500" alt="Kopi Lokal">
+            <h3>Kopi Lokal</h3>
+            <p>Rp30.000</p>
+            <button onclick="detailProduk('Kopi Lokal','Kopi pilihan dengan aroma khas Nusantara.')">Detail</button>
+        </div>
+
+        <div class="product-card" data-kategori="minuman">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500" alt="Minuman Herbal">
+            <h3>Minuman Herbal</h3>
+            <p>Rp12.000</p>
+            <button onclick="detailProduk('Minuman Herbal','Minuman tradisional berbahan rempah pilihan.')">Detail</button>
+        </div>
+
+        <div class="product-card" data-kategori="kerajinan">
+            <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=500" alt="Kerajinan Anyaman">
+            <h3>Kerajinan Anyaman</h3>
+            <p>Rp45.000</p>
+            <button onclick="detailProduk('Kerajinan Anyaman','Kerajinan tangan dengan desain unik.')">Detail</button>
+        </div>
+
+        <div class="product-card" data-kategori="kerajinan">
+            <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=500" alt="Hiasan Dekorasi">
+            <h3>Hiasan Dekorasi</h3>
+            <p>Rp35.000</p>
+            <button onclick="detailProduk('Hiasan Dekorasi','Hiasan rumah hasil karya pengrajin lokal.')">Detail</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="kontak" class="contact">
+    <h2>Hubungi Kami</h2>
+    <p>Terima kasih telah mengunjungi Pesona Lokal!</p>
+
+    <div class="contact-info">
+        <p>
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/6289541708094" target="_blank">
+                0895417080948
+            </a>
+        </p>
+
+        <p>
+            <strong>Instagram:</strong>
+            <a href="https://instagram.com/choingo09" target="_blank">
+                @choingo09
+            </a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Pesona Lokal. Dibuat oleh Alesia.</p>
+    <p>Katalog Produk UMKM Nusantara</p>
+</footer>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="tutupModal()">&times;</span>
+        <h2 id="namaProduk"></h2>
+        <p id="deskripsiProduk"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

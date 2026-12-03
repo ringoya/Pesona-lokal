@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesona Lokal - Katalog UMKM</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
 <header>
     <nav class="navbar">
-        <h2>Pesona Lokal</h2>
-        <div>
+        <a href="#beranda" class="logo">Pesona<span>Lokal.</span></a>
+        <div class="nav-links">
             <a href="#beranda">Beranda</a>
             <a href="#tentang">Tentang</a>
             <a href="#produk">Produk</a>
@@ -21,116 +22,222 @@
 </header>
 
 <section class="hero" id="beranda">
-    <div>
-        <h1>Bangga Produk Lokal,<br>Bangga Karya Anak Bangsa.</h1>
-        <p>Temukan keunikan produk UMKM Nusantara.</p>
-        <a href="#produk" class="btn">Lihat Produk</a>
+    <div class="hero-content">
+        <span class="tagline">KENALI DAN CINTAI PRODUK LOKAL</span>
+        <h1>Temukan Pesona Produk Lokal Nusantara</h1>
+        <p>Temukan makanan, minuman, dan kerajinan lokal yang unik dan menarik.</p>
+        <a href="#produk" class="btn">Jelajahi Produk</a>
     </div>
 </section>
 
-<section id="tentang" class="about">
-    <h2>Tentang Pesona Lokal</h2>
-    <p>
-        Pesona Lokal adalah website katalog produk UMKM
-        yang memperkenalkan berbagai produk lokal Indonesia,
-        mulai dari makanan, minuman, hingga kerajinan.
-        Mari dukung produk lokal dan karya anak bangsa.
-    </p>
+<section class="about section" id="tentang">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
+             alt="Produk lokal">
+    </div>
+    <div class="about-content">
+        <span class="small-title">TENTANG KAMI</span>
+        <h2>Mendukung Karya dan Produk Anak Bangsa</h2>
+        <p>Pesona Lokal merupakan website katalog yang memperkenalkan berbagai contoh produk UMKM Nusantara.</p>
+        <p>Jelajahi produk pilihan dan hubungi kami untuk melakukan pemesanan.</p>
+        <a href="#produk" class="btn">Lihat Katalog</a>
+    </div>
 </section>
 
-<section id="produk" class="products">
-    <h2>Katalog Produk</h2>
-    <p>Jelajahi berbagai pilihan produk lokal.</p>
+<section class="products section" id="produk">
+    <div class="section-heading">
+        <span class="small-title">KATALOG PILIHAN</span>
+        <h2>Jelajahi Produk Lokal</h2>
+        <p>Pilih kategori produk yang ingin kamu lihat.</p>
+    </div>
 
     <div class="filter">
-        <button onclick="filterProduk('semua')">Semua</button>
-        <button onclick="filterProduk('makanan')">Makanan</button>
-        <button onclick="filterProduk('minuman')">Minuman</button>
-        <button onclick="filterProduk('kerajinan')">Kerajinan</button>
+        <button class="filter-btn active" data-filter="semua">Semua</button>
+        <button class="filter-btn" data-filter="makanan">Makanan</button>
+        <button class="filter-btn" data-filter="minuman">Minuman</button>
+        <button class="filter-btn" data-filter="kerajinan">Kerajinan</button>
     </div>
 
     <div class="product-grid">
 
-        <div class="product-card" data-kategori="makanan">
-            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Keripik Pisang">
-            <h3>Keripik Pisang</h3>
-            <p>Rp15.000</p>
-            <button onclick="detailProduk('Keripik Pisang','Camilan renyah berbahan pisang pilihan.')">Detail</button>
-        </div>
+        <!-- MAKANAN -->
+        <article class="product-card" data-kategori="makanan"
+            data-deskripsi="Camilan keripik bawang yang renyah dan cocok dinikmati kapan saja.">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700" alt="Keripik pisang">
+            <div class="product-info">
+                <span class="category">Makanan</span>
+                <h3>Keripik Pisang</h3>
+                <p class="price">Rp15.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
-        <div class="product-card" data-kategori="makanan">
-            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Kue Tradisional">
-            <h3>Kue Tradisional</h3>
-            <p>Rp25.000</p>
-            <button onclick="detailProduk('Kue Tradisional','Kue khas lokal dengan cita rasa istimewa.')">Detail</button>
-        </div>
+        <article class="product-card" data-kategori="makanan"
+            data-deskripsi="Kue tradisional dengan cita rasa khas Nusantara.">
+            <img src="https://images.unsplash.com/photo-1687489710173-2bbc35d55215?auto=format&fit=crop&fm=jpg&q=80&w=700"
+     alt="Aneka jajanan pasar tradisional">
+            <div class="product-info">
+                <span class="category">Makanan</span>
+                <h3>Kue Tradisional</h3>
+                <p class="price">Rp25.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
-        <div class="product-card" data-kategori="minuman">
-            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500" alt="Kopi Lokal">
-            <h3>Kopi Lokal</h3>
-            <p>Rp30.000</p>
-            <button onclick="detailProduk('Kopi Lokal','Kopi pilihan dengan aroma khas Nusantara.')">Detail</button>
-        </div>
+        <article class="product-card" data-kategori="makanan"
+            data-deskripsi="Keripik singkong renyah sebagai camilan untuk menemani waktu santai.">
+            <img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=700" alt="Keripik singkong">">
+            <div class="product-info">
+                <span class="category">Makanan</span>
+                <h3>Keripik Singkong</h3>
+                <p class="price">Rp18.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
-        <div class="product-card" data-kategori="minuman">
-            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500" alt="Minuman Herbal">
-            <h3>Minuman Herbal</h3>
-            <p>Rp12.000</p>
-            <button onclick="detailProduk('Minuman Herbal','Minuman tradisional berbahan rempah pilihan.')">Detail</button>
-        </div>
+        <article class="product-card" data-kategori="makanan"
+            data-deskripsi="Aneka kue kering yang cocok untuk camilan keluarga.">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700" alt="Kue kering">
+            <div class="product-info">
+                <span class="category">Makanan</span>
+                <h3>Kue Kering</h3>
+                <p class="price">Rp28.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
-        <div class="product-card" data-kategori="kerajinan">
-            <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=500" alt="Kerajinan Anyaman">
-            <h3>Kerajinan Anyaman</h3>
-            <p>Rp45.000</p>
-            <button onclick="detailProduk('Kerajinan Anyaman','Kerajinan tangan dengan desain unik.')">Detail</button>
-        </div>
+        <!-- MINUMAN -->
+        <article class="product-card" data-kategori="minuman"
+            data-deskripsi="Kopi lokal dengan aroma khas untuk menemani aktivitas sehari-hari.">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=700" alt="Kopi lokal">
+            <div class="product-info">
+                <span class="category">Minuman</span>
+                <h3>Kopi Lokal</h3>
+                <p class="price">Rp30.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
-        <div class="product-card" data-kategori="kerajinan">
-            <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=500" alt="Hiasan Dekorasi">
-            <h3>Hiasan Dekorasi</h3>
-            <p>Rp35.000</p>
-            <button onclick="detailProduk('Hiasan Dekorasi','Hiasan rumah hasil karya pengrajin lokal.')">Detail</button>
-        </div>
+        <article class="product-card" data-kategori="minuman"
+            data-deskripsi="Minuman herbal tradisional dari bahan-bahan pilihan.">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Minuman herbal">
+            <div class="product-info">
+                <span class="category">Minuman</span>
+                <h3>Minuman Herbal</h3>
+                <p class="price">Rp12.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-kategori="minuman"
+            data-deskripsi="Teh lokal dengan rasa yang nikmat untuk diminum saat santai.">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700" alt="Teh lokal">
+            <div class="product-info">
+                <span class="category">Minuman</span>
+                <h3>Teh Lokal</h3>
+                <p class="price">Rp10.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-kategori="minuman"
+            data-deskripsi="Jus buah segar sebagai pilihan minuman yang menyegarkan.">
+            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700" alt="Jus buah">
+            <div class="product-info">
+                <span class="category">Minuman</span>
+                <h3>Jus Buah</h3>
+                <p class="price">Rp15.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <!-- KERAJINAN -->
+        <article class="product-card" data-kategori="kerajinan"
+            data-deskripsi="Kerajinan anyaman dengan sentuhan kreativitas dan keterampilan tangan.">
+            <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=700" alt="Kerajinan anyaman">
+            <div class="product-info">
+                <span class="category">Kerajinan</span>
+                <h3>Kerajinan Anyaman</h3>
+                <p class="price">Rp45.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-kategori="kerajinan"
+            data-deskripsi="Hiasan dekorasi untuk mempercantik ruangan.">
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700" alt="Hiasan dekorasi">
+            <div class="product-info">
+                <span class="category">Kerajinan</span>
+                <h3>Hiasan Dekorasi</h3>
+                <p class="price">Rp35.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-kategori="kerajinan"
+            data-deskripsi="Vas bunga sebagai hiasan rumah dengan desain menarik.">
+            <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=700" alt="Vas bunga">
+            <div class="product-info">
+                <span class="category">Kerajinan</span>
+                <h3>Vas Bunga</h3>
+                <p class="price">Rp40.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-kategori="kerajinan"
+            data-deskripsi="Tas anyaman yang dapat digunakan untuk berbagai kegiatan.">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700" alt="Tas anyaman">
+            <div class="product-info">
+                <span class="category">Kerajinan</span>
+                <h3>Tas Anyaman</h3>
+                <p class="price">Rp55.000</p>
+                <button class="detail-btn">Lihat Detail</button>
+                <button class="order-btn">Pesan Sekarang</button>
+            </div>
+        </article>
 
     </div>
 </section>
 
-<section id="kontak" class="contact">
-    <h2>Hubungi Kami</h2>
-    <p>Terima kasih telah mengunjungi Pesona Lokal!</p>
-
-    <div class="contact-info">
-        <p>
-            <strong>WhatsApp:</strong>
-            <a href="https://wa.me/6289541708094" target="_blank">
-                0895417080948
-            </a>
-        </p>
-
-        <p>
-            <strong>Instagram:</strong>
-            <a href="https://instagram.com/choingo09" target="_blank">
-                @choingo09
-            </a>
-        </p>
+<section class="contact section" id="kontak">
+    <div class="contact-box">
+        <span class="small-title">HUBUNGI KAMI</span>
+        <h2>Terhubung dengan Pesona Lokal</h2>
+        <p>Hubungi kami untuk bertanya atau melakukan pemesanan produk.</p>
+        <div class="contact-links">
+            <a href="https://instagram.com/choingo09" target="_blank">Instagram: @choingo09</a>
+            <a href="https://wa.me/6289541708094" target="_blank">WhatsApp</a>
+        </div>
     </div>
 </section>
 
 <footer>
-    <p>© 2026 Pesona Lokal. Dibuat oleh Alesia.</p>
-    <p>Katalog Produk UMKM Nusantara</p>
+    <a href="#beranda" class="footer-logo">Pesona Lokal.</a>
+    <p>Temukan keunikan produk UMKM Nusantara.</p>
+    <p class="copyright">© 2026 Pesona Lokal. Dibuat oleh Alesia.</p>
 </footer>
 
-<div id="modal" class="modal">
+<div class="modal" id="modal">
     <div class="modal-content">
-        <span class="close" onclick="tutupModal()">&times;</span>
-        <h2 id="namaProduk"></h2>
-        <p id="deskripsiProduk"></p>
+        <button class="close-btn" id="closeModal" aria-label="Tutup">&times;</button>
+        <span class="small-title">INFORMASI PRODUK</span>
+        <h2 id="namaProduk">Nama Produk</h2>
+        <p id="deskripsiProduk">Deskripsi produk</p>
+        <button class="btn modal-button" id="tutupDetail">Tutup Detail</button>
     </div>
 </div>
-
-<script src="script.js"></script>
 
 </body>
 </html>

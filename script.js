@@ -1,73 +1,90 @@
-// Fitur filter kategori produk
-const filterButtons = document.querySelectorAll(".filter-btn");
-const productCards = document.querySelectorAll(".product-card");
-const productCount = document.getElementById("productCount");
+document.addEventListener("DOMContentLoaded", function () {
 
-filterButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-card");
 
-        // Mengatur tombol aktif
-        filterButtons.forEach(function(btn) {
-            btn.classList.remove("active");
+    // FILTER PRODUK
+    filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const kategori = button.dataset.filter;
+
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            productCards.forEach(function (card) {
+                if (
+                    kategori === "semua" ||
+                    card.dataset.kategori === kategori
+                ) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
         });
+    });
 
-        button.classList.add("active");
+    // DETAIL PRODUK
+    const modal = document.getElementById("modal");
+    const namaProduk = document.getElementById("namaProduk");
+    const deskripsiProduk = document.getElementById("deskripsiProduk");
 
-        const kategori = button.dataset.category;
-        let jumlah = 0;
+    document.querySelectorAll(".detail-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = button.closest(".product-card");
 
-        // Menampilkan produk sesuai kategori
-        productCards.forEach(function(card) {
-            const kategoriProduk = card.dataset.category;
+            namaProduk.textContent = card.querySelector("h3").textContent;
+            deskripsiProduk.textContent = card.dataset.deskripsi;
 
-            if (kategori === "semua" || kategori === kategoriProduk) {
-                card.style.display = "block";
-                jumlah++;
-            } else {
-                card.style.display = "none";
-            }
+            modal.style.display = "flex";
         });
-
-        productCount.textContent = "Menampilkan " + jumlah + " produk";
     });
-});
 
+    // TUTUP DETAIL
+    function tutupModal() {
+        modal.style.display = "none";
+    }
 
-// Fitur detail produk
-const detailButtons = document.querySelectorAll(".detail-btn");
-const productModal = document.getElementById("productModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const closeModal = document.getElementById("closeModal");
+    document.getElementById("closeModal").addEventListener("click", tutupModal);
+    document.getElementById("tutupDetail").addEventListener("click", tutupModal);
 
-detailButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        modalTitle.textContent = button.dataset.name;
-        modalDescription.textContent = button.dataset.description;
-
-        productModal.classList.add("show");
-        productModal.setAttribute("aria-hidden", "false");
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            tutupModal();
+        }
     });
-});
 
-// Menutup detail produk
-closeModal.addEventListener("click", function() {
-    productModal.classList.remove("show");
-    productModal.setAttribute("aria-hidden", "true");
-});
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            tutupModal();
+        }
+    });
 
-// Menutup modal ketika bagian luar diklik
-productModal.addEventListener("click", function(event) {
-    if (event.target === productModal) {
-        productModal.classList.remove("show");
-        productModal.setAttribute("aria-hidden", "true");
-    }
-});
+    // PESAN PRODUK MELALUI WHATSAPP
+    const nomorWhatsApp = "6289541708094";
 
-// Menutup modal dengan tombol Escape
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        productModal.classList.remove("show");
-        productModal.setAttribute("aria-hidden", "true");
-    }
+    document.querySelectorAll(".order-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = button.closest(".product-card");
+
+            const nama = card.querySelector("h3").textContent;
+            const harga = card.querySelector(".price").textContent;
+
+            const pesan =
+                "Halo Pesona Lokal, saya ingin memesan produk berikut:\n\n" +
+                "Nama produk: " + nama + "\n" +
+                "Harga: " + harga + "\n\n" +
+                "Apakah produk ini tersedia?";
+
+            const linkWhatsApp =
+                "https://wa.me/" + nomorWhatsApp +
+                "?text=" + encodeURIComponent(pesan);
+
+            window.open(linkWhatsApp, "_blank");
+        });
+    });
+
 });
